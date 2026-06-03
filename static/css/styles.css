@@ -1,0 +1,1214 @@
+/* Your existing CSS styles remain the same */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.container {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e8f4f8;
+}
+
+.header h1 {
+    color: #2c3e50;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 16px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #fafbfc;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    background-color: white;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -12px;
+}
+
+.col {
+    flex: 1;
+    padding: 0 12px;
+    min-width: 250px;
+}
+
+.section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: none;
+}
+
+/* Table Styling */
+.employee-table-container {
+    width: 100%;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.employee-table th,
+.employee-table td {
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.employee-table th {
+    font-weight: 600;
+}
+
+.submit-button {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 32px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3);
+}
+
+.button-icon {
+    font-size: 18px;
+}
+
+/* MIS Table Styles */
+.mis-table-container {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 2px solid #e8f4f8;
+}
+
+.table-title {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.mis-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mis-table th {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    color: white;
+    font-weight: 600;
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 15px;
+}
+
+.mis-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e1e8ed;
+    background-color: white;
+}
+
+.mis-table tr:nth-child(even) {
+    background-color: #fffaf0;
+}
+
+.mis-table tr:hover td {
+    background-color: #fef9e7;
+}
+
+.remove-row-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.3s ease;
+}
+
+.remove-row-btn:hover {
+    background-color: #c0392b;
+}
+
+
+
+/* Message Styles */
+.message {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: 500;
+    border-left: 5px solid;
+}
+
+.success {
+    background-color: #d5f4e6;
+    color: #155724;
+    border-left-color: #27ae60;
+}
+
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left-color: #e74c3c;
+}
+
+.warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border-left-color: #ffc107;
+}
+
+
+
+/* Fix for mobile keyboard */
+.select2-container--open .select2-search__field {
+    font-size: 16px;
+    /* forces mobile keyboard */
+}
+
+/* ===============================
+   Make Select2 look like input box
+   =============================== */
+
+/* Main Select2 container */
+.select2-container .select2-selection--single {
+    height: 50px !important;
+    padding: 10px 14px !important;
+    border: 2px solid #e1e8ed !important;
+    border-radius: 8px !important;
+    background-color: #fafbfc !important;
+    display: flex !important;
+    align-items: center !important;
+    font-size: 16px;
+}
+
+/* Selected text */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #34495e;
+    line-height: normal !important;
+    padding-left: 0 !important;
+}
+
+/* Dropdown arrow */
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 100% !important;
+    right: 10px;
+}
+
+/* Focus state (same as input:focus) */
+.select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: #3498db !important;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1) !important;
+    background-color: #ffffff !important;
+}
+
+/* Hover */
+.select2-container--default .select2-selection--single:hover {
+    border-color: #3498db !important;
+}
+
+/* Dropdown list */
+.select2-dropdown {
+    border-radius: 8px !important;
+    border: 2px solid #3498db !important;
+}
+
+/* Search input inside dropdown */
+.select2-search__field {
+    height: 42px !important;
+    font-size: 16px !important;
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    border: 2px solid #e1e8ed !important;
+}
+
+.form-title {
+    background-color: #2f6bdc;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 30px 0;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.section-master {
+    background-color: #1b3574ff;
+    /* light blue */
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.section-operation {
+    background-color: #1b552bff;
+    /* light green */
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* Blue section (Date, Part No, Line, Batch Qty) */
+.section-master,
+.section-master label,
+.section-master .form-label {
+    color: #ffffff;
+}
+
+/* Green section (Operation Name, Operator Name) */
+.section-operation,
+.section-operation label,
+.section-operation .form-label {
+    color: #ffffff;
+}
+
+.section-master input,
+.section-master select,
+.section-operation input,
+.section-operation select {
+    color: #000000;
+    background-color: #ffffff;
+}
+
+.select2-container--default .select2-selection--single {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #000000;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* ===============================
+   OPERATION TABLE – FINAL STYLE
+   =============================== */
+
+#operationTable {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Header */
+#operationTable thead {
+    background: linear-gradient(135deg, #1b3574, #2f6bdc);
+    color: #ffffff;
+}
+
+#operationTable th {
+    padding: 14px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    border: none;
+}
+
+/* Body rows */
+#operationTable td {
+    padding: 12px 10px;
+    font-size: 14px;
+    text-align: center;
+    color: #2c3e50;
+    border-bottom: 1px solid #e3e8f2;
+    background-color: #f9fbff;
+}
+
+/* Alternate row color */
+#operationTable tbody tr:nth-child(even) td {
+    background-color: #eef4ff;
+}
+
+/* Hover effect */
+#operationTable tbody tr:hover td {
+    background-color: #dbe8ff;
+    transition: background-color 0.25s ease;
+}
+
+/* ===============================
+   REMOVE BUTTON
+   =============================== */
+.remove-row-btn {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.remove-row-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.4);
+}
+
+/* ===============================
+   ADD OPERATION BUTTON
+   =============================== */
+.action-button {
+    background: linear-gradient(135deg, #3498db, #1d6fa5);
+}
+
+.action-button:hover {
+    box-shadow: 0 6px 18px rgba(52, 152, 219, 0.35);
+}
+
+/* ===============================
+   POPUP MODAL STYLE
+   =============================== */
+#popupBox {
+    animation: popupFade 0.25s ease-in-out;
+}
+
+@keyframes popupFade {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Popup title */
+#popupTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* Popup message */
+#popupMessage {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #34495e;
+}
+
+/* ===============================
+   FORM FIELD SPACING IMPROVEMENT
+   =============================== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Disable manual edit for Work Order No (recommended) */
+#workOrderNo {
+    background-color: #f0f4ff;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+/* ===============================
+   MOBILE RESPONSIVE TABLE
+   =============================== */
+@media (max-width: 768px) {
+
+    #operationTable th,
+    #operationTable td {
+        font-size: 13px;
+        padding: 10px 6px;
+    }
+
+    .remove-row-btn {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+}
+
+/* ===============================
+   FORCE OPERATION TABLE STYLE
+   =============================== */
+
+#operationTable {
+    background-color: #ffffff !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Header */
+#operationTable thead th {
+    background: linear-gradient(135deg, #12582aff, #186e3fff) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    padding: 14px !important;
+    border: none !important;
+}
+
+/* Body */
+#operationTable tbody td {
+    background-color: #f9fbff !important;
+    color: #2c3e50 !important;
+    padding: 12px !important;
+    border-bottom: 1px solid #dbe3f3 !important;
+}
+
+/* Alternate rows */
+#operationTable tbody tr:nth-child(even) td {
+    background-color: #eef4ff !important;
+}
+
+/* Hover */
+#operationTable tbody tr:hover td {
+    background-color: #dbe8ff !important;
+}
+
+/* Remove button */
+#operationTable .remove-row-btn {
+    background-color: #e74c3c !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+    padding: 6px 12px !important;
+    border: none !important;
+}
+
+.mis-table-container {
+    background-color: #1b3574ff;
+}
+
+/* ===============================
+   Popup Scroll Fix
+   =============================== */
+
+#popupBox {
+    max-height: 80vh;
+    /* max popup height */
+    display: flex;
+    flex-direction: column;
+}
+
+.popup-message {
+    max-height: 45vh;
+    /* scroll area */
+    overflow-y: auto;
+    padding-right: 8px;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Optional: nicer scrollbar */
+.popup-message::-webkit-scrollbar {
+    width: 6px;
+}
+
+.popup-message::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 4px;
+}
+
+.popup-message::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* ===============================
+   GLOBAL LAYOUT POLISH
+   =============================== */
+
+body {
+    background: linear-gradient(180deg, #f2f5fb, #e9eef7);
+}
+
+/* Card spacing */
+.container {
+    padding: 30px;
+}
+
+/* ===============================
+   FORM TITLE
+   =============================== */
+
+.form-title {
+    background: linear-gradient(135deg, #2f6bdc, #1b3574);
+    box-shadow: 0 6px 18px rgba(47, 107, 220, 0.35);
+}
+
+/* ===============================
+   GRID FIX (STABLE LAYOUT)
+   =============================== */
+
+.section .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.section-operation .row {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 900px) {
+
+    .section .row,
+    .section-operation .row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===============================
+   FORM GROUP CLEANUP
+   =============================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+}
+
+/* Inputs */
+input,
+select,
+.select2-container {
+    width: 100% !important;
+}
+
+input,
+.select2-selection--single {
+    height: 46px !important;
+}
+
+/* Disabled Work Order No */
+#workOrderNo {
+    background-color: #eef3ff !important;
+    border-color: #c7d4ff !important;
+    font-weight: 700;
+}
+
+/* ===============================
+   SECTION CARDS
+   =============================== */
+
+.section-master {
+    background: linear-gradient(135deg, #1b3574, #244a9a);
+    box-shadow: 0 8px 22px rgba(27, 53, 116, 0.35);
+}
+
+.section-operation {
+    background: linear-gradient(135deg, #1b552b, #257a3f);
+    box-shadow: 0 8px 22px rgba(27, 85, 43, 0.35);
+}
+
+/* ===============================
+   ADD BUTTON
+   =============================== */
+
+.action-button {
+    margin: 20px auto;
+    display: inline-flex;
+    font-size: 15px;
+    padding: 10px 26px;
+    border-radius: 30px;
+    margin-left: 0px;
+    margin-top: 30px;
+}
+
+/* ===============================
+   OPERATION TABLE (PROFESSIONAL)
+   =============================== */
+
+.mis-table-container {
+    background: transparent;
+    padding: 0;
+}
+
+#operationTable {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+#operationTable thead th {
+    background: linear-gradient(135deg, #12582a, #1e8a4a);
+    font-size: 14px;
+    letter-spacing: 0.4px;
+}
+
+#operationTable tbody td {
+    font-size: 14px;
+}
+
+/* Empty table spacing */
+#operationTable tbody:empty::after {
+    content: "";
+    display: block;
+    text-align: center;
+    padding: 18px;
+    color: #777;
+    font-style: italic;
+}
+
+/* ===============================
+   SAVE BUTTON (PRIMARY ACTION)
+   =============================== */
+
+.submit-button {
+    margin-top: 30px;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+}
+
+/* ===============================
+   POPUP MODAL – FINAL
+   =============================== */
+
+#popupBox {
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+}
+
+#popupTitle {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.popup-message {
+    max-height: 45vh;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* Popup table */
+.popup-message table {
+    font-size: 13px;
+}
+
+.popup-message th {
+    background: #f3f6ff;
+    font-weight: 600;
+}
+
+/* ===============================
+   MOBILE POLISH
+   =============================== */
+
+@media (max-width: 480px) {
+    .form-title {
+        font-size: 18px;
+        padding: 20px 0;
+    }
+
+    .submit-button {
+        font-size: 15px;
+    }
+}
+
+/* ===============================
+   TAB UI
+   =============================== */
+
+.tab-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    padding: 10px 24px;
+    border-radius: 20px;
+    border: none;
+    background: #e1e8f5;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #2f6bdc, #1b3574);
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ===============================
+   TAB SYSTEM FIX
+   =============================== */
+
+.tab-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    padding: 10px 22px;
+    border-radius: 20px;
+    border: none;
+    background: #e9eef6;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #2f6bdc, #1b3574);
+    color: white;
+    box-shadow: 0 4px 12px rgba(47, 107, 220, 0.35);
+}
+
+/* 🔥 THIS IS THE IMPORTANT PART */
+.tab-content {
+    display: none;
+    margin-top: 20px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ===============================
+   REPORT FILTER LAYOUT
+   =============================== */
+
+/* ===============================
+   REPORT FILTER LAYOUT
+   =============================== */
+
+.report-filters {
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.report-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.filter-item label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.filter-item input,
+.filter-item select {
+    height: 42px;
+    font-size: 14px;
+    border-radius: 8px;
+    width: 100%;
+
+}
+
+/* Button alignment */
+.filter-btn {
+    display: flex;
+    align-items: flex-end;
+}
+
+.filter-btn button {
+    height: 42px;
+    padding: 0 30px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .report-row {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-btn {
+        justify-content: center;
+    }
+}
+
+/* ===============================
+   REPORT TABLE – GREEN THEME
+   =============================== */
+
+#reportTable thead th {
+    background: linear-gradient(135deg, #1b552b, #2fa45a);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 14px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#reportTable tbody tr:hover td {
+    background-color: #e9f7ef;
+}
+
+/* ===============================
+   UNIFIED BUTTON THEME
+   =============================== */
+
+.action-button,
+.submit-button {
+    background: linear-gradient(135deg, #2f6bdc, #1b3574);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.action-button:hover,
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(47, 107, 220, 0.4);
+}
+
+#reportWorkOrderNo {
+    color: #2c3e50 !important;
+    background-color: #ffffff !important;
+}
+
+#reportWorkOrderNo option {
+    color: #2c3e50;
+}
+
+/* Select2 selected text */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #2c3e50 !important;
+}
+
+/* Placeholder */
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: #95a5a6 !important;
+}
+
+#reportWorkOrderNo {
+    height: 44px !important;
+    padding: 8px 12px !important;
+    font-size: 15px !important;
+    line-height: 28px !important;
+    color: #2c3e50 !important;
+    background-color: #ffffff !important;
+    box-sizing: border-box !important;
+}
+
+/* ==================================================
+   FINAL DISABLED & READONLY STYLES (CLEAN & SAFE)
+   ================================================== */
+
+/* Native inputs & textareas */
+input:disabled,
+input[readonly],
+textarea:disabled,
+textarea[readonly],
+select:disabled {
+    background-color: #f5f5f5 !important;
+    /* grey */
+    color: #0f131b !important;
+    /* muted text */
+    border: 2px solid #cbd5e1 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+/* Prevent focus & hover effects */
+input:disabled:focus,
+input[readonly]:focus,
+textarea:disabled:focus,
+select:disabled:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* ===============================
+   SELECT2 DISABLED STYLE
+   =============================== */
+.select2-container--disabled .select2-selection--single {
+    background-color: #e5e7eb !important;
+    border: 2px solid #cbd5e1 !important;
+    cursor: not-allowed !important;
+}
+
+.select2-container--disabled .select2-selection__rendered {
+    color: #6b7280 !important;
+}
+
+/* Block interaction completely */
+.select2-container--disabled {
+    pointer-events: none !important;
+}
+
+
+/* EDIT TAB CONTENT */
+
+.edit_section-master {
+    background: linear-gradient(135deg, #1b3574, #244a9a);
+    /* light blue */
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+
+.edit_section-operation {
+    background-color: #296374;
+    /* light green */
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* Blue section (Date, Part No, Line, Batch Qty) */
+.edit_section-master,
+.edit_section-master label,
+.edit_section-master .form-label {
+    color: #ffffff;
+}
+
+/* Green section (Operation Name, Operator Name) */
+.edit_section-operation,
+.edit_section-operation label,
+.edit_section-operation .form-label {
+    color: #ffffff;
+}
+
+.edit_section-master input,
+.edit_section-master select,
+.edit_section-operation input,
+.edit_section-operation select {
+    color: #000000;
+    background-color: #ffffff;
+}
+
+#edit_operationTable {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Header */
+#edit_operationTable thead {
+    background: linear-gradient(135deg, #1b3574, #2f6bdc);
+    color: #ffffff;
+}
+
+#edit_operationTable th {
+    padding: 14px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    border: none;
+}
+
+/* Body rows */
+#edit_operationTable td {
+    padding: 12px 10px;
+    font-size: 14px;
+    text-align: center;
+    color: #2c3e50;
+    border-bottom: 1px solid #e3e8f2;
+    background-color: #f9fbff;
+}
+
+/* Alternate row color */
+#edit_operationTable tbody tr:nth-child(even) td {
+    background-color: #eef4ff;
+}
+
+/* Hover effect */
+#edit_operationTable tbody tr:hover td {
+    background-color: #dbe8ff;
+    transition: background-color 0.25s ease;
+}
+
+
+/* Header */
+#edit_operationTable thead th {
+    background: linear-gradient(135deg, #296374, #1e5a6d) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    padding: 14px !important;
+    border: none !important;
+}
+
+/* Body */
+#edit_operationTable tbody td {
+    background-color: #f9fbff !important;
+    color: #2c3e50 !important;
+    padding: 12px !important;
+    border-bottom: 1px solid #dbe3f3 !important;
+}
+
+/* Alternate rows */
+#edit_operationTable tbody tr:nth-child(even) td {
+    background-color: #eef4ff !important;
+}
+
+/* Hover */
+#edit_operationTable tbody tr:hover td {
+    background-color: #dbe8ff !important;
+}
+
+/* Remove button */
+#edit_operationTable .remove-row-btn {
+    background-color: #e74c3c !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+    padding: 6px 12px !important;
+    border: none !important;
+}
+
+.edit_section-operation .row {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+
+.report-row {
+    width: 100%;
+}
+
+.filter-item {
+    width: 100%;
+}
+
+/* excel report */
+.workorder-inline {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+
+}
+
+.workorder-inline select {
+    flex: 1 1 auto; 
+    /* dropdown takes remaining space */
+    height: 45px;
+}
+
+.excel-btn {
+    height: 45px;
+    /* same height as dropdown */
+    padding: 0 18px;
+    white-space: nowrap;
+    /* prevent text wrap */
+    border-radius: 8px;
+    border: none;
+    background-color: #1f7a3f;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+.excel-btn:hover {
+    background-color: #166534;
+}

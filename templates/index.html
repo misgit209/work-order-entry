@@ -1,1566 +1,1498 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Work Order Form</title>
-<<<<<<< HEAD
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <!-- Include html5-qrcode library -->
-    <script src="https://unpkg.com/html5-qrcode/minified/html5-qrcode.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <!-- Select2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <link rel="stylesheet" href="static/css/styles.css">
+
 </head>
 <style>
-=======
-    <script src="https://unpkg.com/html5-qrcode@2.3.8/minified/html5-qrcode.min.js"></script>
 
 
-</head>
-<style>
-    /* Your existing CSS styles remain the same */
->>>>>>> de9b319 (old code)
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
 
-    body {
-        background-color: #f5f5f5;
-        padding: 20px;
-        max-width: 1000px;
-        margin: 0 auto;
-        line-height: 1.6;
-    }
-
-    .container {
-        background-color: white;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        padding: 25px;
-        margin-bottom: 25px;
-    }
-
-    .header {
-        text-align: center;
-        margin-bottom: 25px;
-        padding-bottom: 20px;
-        border-bottom: 2px solid #e8f4f8;
-    }
-
-    .header h1 {
-        color: #2c3e50;
-        font-size: 28px;
-        margin-bottom: 8px;
-    }
-
-    .form-group {
-        margin-bottom: 22px;
-    }
-
-    label {
-        display: block;
-        margin-bottom: 10px;
-        font-weight: 600;
-        color: #34495e;
-        font-size: 16px;
-    }
-
-    input[type="text"],
-    input[type="date"],
-    input[type="number"],
-    select,
-    textarea {
-        width: 100%;
-        padding: 14px 16px;
-        border: 2px solid #e1e8ed;
-        border-radius: 8px;
-        font-size: 16px;
-        background-color: #fafbfc;
-        transition: all 0.3s ease;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-        outline: none;
-        border-color: #3498db;
-        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
-        background-color: white;
-    }
-
-    .row {
-        display: flex;
-        flex-wrap: wrap;
-        margin: 0 -12px;
-    }
-
-    .col {
-        flex: 1;
-        padding: 0 12px;
-        min-width: 250px;
-    }
-
-    .section {
-        margin-bottom: 30px;
-        padding-bottom: 20px;
-        border-bottom: 2px dashed #e8f4f8;
-    }
-
-    /* Table Styling */
-    .employee-table-container {
-        width: 100%;
-        margin: 20px auto;
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        background-color: #fff;
-    }
-
-    .employee-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    .employee-table thead {
-        background-color: #2d6cdf;
-        color: white;
-    }
-
-    .employee-table th,
-    .employee-table td {
-        text-align: left;
-        padding: 12px 15px;
-        border-bottom: 1px solid #ddd;
-    }
-
-    .employee-table th {
-        font-weight: 600;
-    }
-
-    .employee-table tbody tr:hover {
-        background-color: #f5f7ff;
-    }
-
-    /* Scan Section */
-    .scan-section {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e8f4f8 100%);
-        border-radius: 8px;
-        padding: 20px;
-        margin: 20px 0;
-        text-align: center;
-    }
-
-    .scan-header {
-        margin-bottom: 20px;
-    }
-
-    .scan-header h3 {
-        color: #2c3e50;
-        margin-bottom: 5px;
-    }
-
-    .scan-header p {
-        color: #7f8c8d;
-        font-style: italic;
-    }
-
-    .scan-controls {
-        display: flex;
-        gap: 15px;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin-bottom: 20px;
-    }
-
-    /* Camera Styles */
-    .camera-container {
-        background: white;
-        border: 2px solid #3498db;
-        border-radius: 12px;
-        padding: 20px;
-        margin: 20px 0;
-        text-align: center;
-        display: none;
-    }
-
-    .camera-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 15px;
-    }
-
-    .camera-header h4 {
-        color: #2c3e50;
-        margin: 0;
-    }
-
-    .close-button {
-        background: none;
-        border: none;
-        font-size: 24px;
-        cursor: pointer;
-        color: #e74c3c;
-    }
-
-    #qr-reader {
-        width: 100%;
-        max-width: 400px;
-        margin: 0 auto;
-        border: 2px solid #bdc3c7;
-        border-radius: 8px;
-        overflow: hidden;
-    }
-
-    .camera-controls {
-        margin: 15px 0;
-    }
-
-    .scan-result {
-        margin-top: 15px;
-        padding: 10px;
-        border-radius: 6px;
-        font-weight: 600;
-    }
-
-    .scan-success {
-        background-color: #d5f4e6;
-        color: #155724;
-        border: 1px solid #c3e6cb;
-    }
-
-    .scan-error {
-        background-color: #f8d7da;
-        color: #721c24;
-        border: 1px solid #f5c6cb;
-    }
-
-    .scan-warning {
-        background-color: #fff3cd;
-        color: #856404;
-        border: 1px solid #ffeaa7;
-    }
-
-    /* Button Styles */
-    .scan-button, .action-button {
-        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-        color: white;
-        border: none;
-        border-radius: 8px;
-        padding: 12px 24px;
-        font-size: 16px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .scan-button:hover, .action-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
-    }
-
-    .scan-button.secondary {
-        background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
-    }
-
-    .action-button.secondary {
-        background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
-    }
-
-    .camera-icon-btn {
-        background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        width: 80px;
-        height: 80px;
-        font-size: 32px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 10px auto;
-        box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
-    }
-
-    .camera-icon-btn:hover {
-        transform: scale(1.1);
-        box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
-    }
-
-    .camera-icon-btn:active {
-        transform: scale(0.95);
-    }
-
-    .camera-icon-btn.loading {
-        opacity: 0.7;
-        cursor: not-allowed;
-    }
-
-    .submit-button {
-        background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
-        color: white;
-        border: none;
-        border-radius: 10px;
-        padding: 16px 32px;
-        font-size: 18px;
-        font-weight: 600;
-        cursor: pointer;
-        width: 100%;
-        margin-top: 25px;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .submit-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3);
-    }
-
-    .button-icon {
-        font-size: 18px;
-    }
-
-    /* MIS Table Styles */
-    .mis-table-container {
-        margin-top: 25px;
-        padding: 20px;
-        background-color: #f8f9fa;
-        border-radius: 8px;
-        border: 2px solid #e8f4f8;
-    }
-
-    .table-title {
-        font-size: 18px;
-        color: #2c3e50;
-        margin-bottom: 15px;
-        text-align: center;
-    }
-
-    .mis-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 15px;
-        background-color: white;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .mis-table th {
-        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
-        color: white;
-        font-weight: 600;
-        padding: 14px 12px;
-        text-align: left;
-        font-size: 15px;
-    }
-
-    .mis-table td {
-        padding: 12px;
-        border-bottom: 1px solid #e1e8ed;
-        background-color: white;
-    }
-
-    .mis-table tr:nth-child(even) {
-        background-color: #fffaf0;
-    }
-
-    .mis-table tr:hover td {
-        background-color: #fef9e7;
-    }
-
-    .remove-row-btn {
-        background-color: #e74c3c;
-        color: white;
-        border: none;
-        border-radius: 4px;
-        padding: 6px 12px;
-        cursor: pointer;
-        font-size: 12px;
-        transition: background-color 0.3s ease;
-    }
-
-    .remove-row-btn:hover {
-        background-color: #c0392b;
-    }
-
-    .mis-summary {
-        text-align: center;
-        margin-top: 15px;
-        padding: 12px;
-        background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
-        color: white;
-        border-radius: 6px;
-        font-size: 16px;
-    }
-
-    /* Message Styles */
-    .message {
-        padding: 15px 20px;
-        border-radius: 8px;
-        margin: 15px 0;
-        text-align: center;
-        font-weight: 500;
-        border-left: 5px solid;
-    }
-
-    .success {
-        background-color: #d5f4e6;
-        color: #155724;
-        border-left-color: #27ae60;
-    }
-
-    .error {
-        background-color: #f8d7da;
-        color: #721c24;
-        border-left-color: #e74c3c;
-    }
-
-    .warning {
-        background-color: #fff3cd;
-        color: #856404;
-        border-left-color: #ffc107;
-    }
-
-    /* Permission Modal */
-    .permission-modal {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-    }
-
-    .permission-modal-content {
-        background-color: white;
-        margin: 20% auto;
-        padding: 0;
-        border-radius: 12px;
-        width: 90%;
-        max-width: 400px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .permission-modal-header {
-        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-        color: white;
-        padding: 20px;
-        border-radius: 12px 12px 0 0;
-        text-align: center;
-    }
-
-    .permission-modal-header h3 {
-        margin: 0;
-        font-size: 20px;
-    }
-
-    .permission-modal-body {
-        padding: 25px;
-        text-align: center;
-    }
-
-    .permission-modal-footer {
-        padding: 20px;
-        background-color: #f8f9fa;
-        border-radius: 0 0 12px 12px;
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-    }
-
-<<<<<<< HEAD
-=======
-    /* Modal Styles */
-    .modal {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-    }
-
-    .modal-content {
-        background-color: white;
-        margin: 15% auto;
-        padding: 0;
-        border-radius: 12px;
-        width: 90%;
-        max-width: 500px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .modal-header {
-        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-        color: white;
-        padding: 20px;
-        border-radius: 12px 12px 0 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .modal-header h3 {
-        margin: 0;
-        font-size: 20px;
-    }
-
-    .close-modal {
-        background: none;
-        border: none;
-        font-size: 24px;
-        cursor: pointer;
-        color: white;
-    }
-
-    .modal-body {
-        padding: 25px;
-    }
-
-    .modal-footer {
-        padding: 20px;
-        background-color: #f8f9fa;
-        border-radius: 0 0 12px 12px;
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-    }
-
-    /* Upload Section Styles */
-    .upload-section {
-        margin: 25px 0;
-        text-align: center;
-    }
-
-    .upload-controls {
-        display: flex;
-        gap: 15px;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin: 15px 0;
-    }
-
->>>>>>> de9b319 (old code)
-    /* Responsive Design */
-    @media (max-width: 768px) {
-        body {
-            padding: 10px;
-        }
-        
-        .container {
-            padding: 20px;
-        }
-        
-        .col {
-            flex: 100%;
-            margin-bottom: 15px;
-        }
-        
-        .row {
-            margin: 0;
-        }
-        
-        .scan-controls {
-            flex-direction: column;
-        }
-        
-<<<<<<< HEAD
-=======
-        .upload-controls {
-            flex-direction: column;
-        }
-        
->>>>>>> de9b319 (old code)
-        .mis-table {
-            font-size: 14px;
-        }
-        
-        .mis-table th, .mis-table td {
-            padding: 10px 8px;
-        }
-
-        .camera-icon-btn {
-            width: 70px;
-            height: 70px;
-            font-size: 28px;
-        }
-
-        #qr-reader {
-            max-width: 100%;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .header h1 {
-            font-size: 24px;
-        }
-        
-        .scan-button, .action-button, .submit-button {
-            padding: 10px 20px;
-            font-size: 14px;
-        }
-        
-        #qr-reader {
-            max-width: 100%;
-        }
-
-        .permission-modal-content {
-            margin: 10% auto;
-            width: 95%;
-        }
-    }
 </style>
 
 <body>
     <div class="container">
         <div class="header">
-            <h1>WORK ORDER FORM</h1>
+            <div class="form-title">
+                WORK ORDER FORM
+            </div>
+
         </div>
 
-        <form id="dataForm">
-            <div id="messageArea"></div>
+        <div id="messageArea"></div>
 
-            <div class="section">
-                <div class="row">
-                    <div class="col">
-                        <div class="form-group">
-                            <label for="date">Date *</label>
-                            <input type="date" id="date" name="date" required>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="form-group">
-                            <label for="partNo">Part No *</label>
-                            <select id="partNo" name="partNo" required>
-                                <option value="">Select Part No</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="showTab('entryTab', this)">Work Order Entry</button>
+            <button class="tab-btn" onclick="showTab('reportTab', this)">Report</button>
+            <button class="tab-btn" onclick="showTab('editTab', this)">Edit</button>
 
-                <div class="row">
-                    <div class="col">
-                        <div class="form-group">
-                            <label for="line">Line *</label>
-                            <select id="line" name="line" required>
-                                <option value="">Select Line</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="form-group">
-                            <label for="batchQty">Batch Qty *</label>
-                            <input type="number" id="batchQty" name="batchQty" required min="1">
-                        </div>
-                    </div>
-                </div>
-            </div>
+        </div>
 
-            <!-- Employee Operations Table -->
-            <div class="employee-table-container">
-                <table class="employee-table" id="employeeOperationsTable">
-                    <thead>
-                        <tr>
-                            <th>SlNo</th>
-                            <th>
+        <div id="entryTab" class="tab-content active">
+            <form id="dataForm" method="post" novalidate>
+
+
+                <div class="section-master">
+                    <div class="section">
+                        <div class="row">
+                            <div class="col">
                                 <div class="form-group">
+                                    <label for="date">Date *</label>
+                                    <input type="date" id="date" name="date" disabled required><!--input restricted-->
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="workOrderNo">Work Order No *</label>
+                                    <input type="text" id="workOrderNo" name="workOrderNo" class="form-control"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="partNo">Part No *</label>
+                                    <select id="partNo" name="partNo" required>
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="line">Line *</label>
+                                    <select id="line" name="line" required>
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="batchQty">Batch Qty *</label>
+                                    <input type="number" id="batchQty" name="batchQty" required min="1">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-operation">
+                    <!-- Employee Operations Selection -->
+                    <div class="section">
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="operationName">Operation Name *</label>
                                     <select id="operationName" name="operationName" required>
-                                        <option value="">Select Operation Name</option>
+                                        <option value=""></option>
                                     </select>
                                 </div>
-                            </th>
-                            <th>
+                            </div>
+                            <div class="col">
                                 <div class="form-group">
-                                    <select id="employeeName" name="employeeName" required>
-                                        <option value="">Select Employee Name</option>
+                                    <label for="operatorName">Operator Name *</label>
+                                    <select id="operatorName" name="operatorName" required>
+                                        <option value=""></option>
                                     </select>
                                 </div>
-                            </th>
-                            <th>Employee Code</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employeeTableBody">
-                        <!-- Dynamic Rows Will Be Added Here -->
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Scan Section -->
-            <div class="section scan-section">
-                <div class="scan-header">
-                    <h3>Scan MIS No</h3>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                
-                <!-- Camera Icon Button -->
-                <button type="button" class="camera-icon-btn" id="cameraScanBtn" title="Scan QR Code">
-                    📷
+
+                <div style="text-align:center; margin-bottom:15px;">
+                    <button type="button" class="action-button" onclick="addToTable()">
+                        ➕ Add
+                    </button>
+                </div>
+
+                <div class="mis-table-container">
+                    <table id="operationTable" border="1" style="border-collapse: collapse; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Sl No</th>
+                                <th>Operation</th>
+                                <th>Operator Name</th>
+                                <th>Individual Qty</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be added here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    <span class="button-icon">💾</span>
+                    Save
                 </button>
-                <p style="color: #666; margin: 10px 0;">Tap to open camera scanner</p>
 
-<<<<<<< HEAD
-=======
-                <!-- Upload QR Code Section with proper spacing -->
-                <div class="upload-section">
-                    <div class="upload-controls">
-                        <button type="button" class="scan-button secondary" id="uploadQrBtn">
-                            <span class="button-icon">📁</span>
-                            Upload QR Code
-                        </button>
-                        <button type="button" class="scan-button secondary" id="addManualCode">
-                            <span class="button-icon">⌨️</span>
-                            Add Manual Code
-                        </button>
+            </form>
+        </div>
+
+        <div id="reportTab" class="tab-content">
+
+            <div class="report-filters">
+
+                <!-- Row 1 : Dates -->
+                <div class="report-row">
+                    <div class="filter-item">
+                        <label>Start Date</label>
+                        <input type="date" id="reportStart">
                     </div>
-                    <input type="file" id="uploadQrInput" accept="image/*" style="display:none;">
+
+                    <div class="filter-item">
+                        <label>End Date</label>
+                        <input type="date" id="reportEnd">
+                    </div>
                 </div>
 
->>>>>>> de9b319 (old code)
-                <!-- Camera Container -->
-                <div id="cameraContainer" class="camera-container">
-                    <div class="camera-header">
-                        <h4>QR Code Scanner</h4>
-                        <button type="button" id="closeCamera" class="close-button">&times;</button>
+                <!-- Row 2 : Work Order + Button -->
+                <div class="report-row">
+
+
+                    <div class="filter-item">
+                        <label>Work Order No</label>
+                        <select id="reportWorkOrderNo">
+                            <option value="">-- Select Work Order --</option>
+                        </select>
                     </div>
-<<<<<<< HEAD
-                    <div id="qr-reader"></div>
-=======
-                    <div id="qr-reader" style="width:300px"></div>
-                    <button onclick="startCameraScan()">Start Camera</button>
->>>>>>> de9b319 (old code)
-                    <div class="camera-controls">
-                        <button type="button" class="action-button secondary" id="stopCamera">
-                            Stop Camera
+                    <div class="filter-item">
+                        <button type="button" class="excel-btn" onclick="exportToExcel()">
+                            Excel
                         </button>
                     </div>
-                    <div id="scanResult" class="scan-result"></div>
-                </div>
 
-                <div class="scan-controls">
-<<<<<<< HEAD
-                    <button type="button" class="scan-button secondary" id="addManualCode">
-                        <span class="button-icon">⌨️</span>
-                        Add Manual Code
-                    </button>
-=======
->>>>>>> de9b319 (old code)
-                    <button type="button" class="scan-button secondary" id="clearMISTable">
-                        <span class="button-icon">🗑️</span>
-                        Clear All MIS
-                    </button>
+
                 </div>
             </div>
 
-            <!-- Scanned MIS Numbers Table -->
             <div class="mis-table-container">
-<<<<<<< HEAD
-                <h3 class="table-title">Scanned MIS Numbers</h3>
-                <table class="mis-table" id="misNumbersTable">
-                    <thead>
-                        <tr>
-                            <th>SlNo</th>
-                            <th>MIS Number</th>
-                            <th>Scan Time</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="misTableBody">
-                        <!-- Scanned MIS numbers will be added here -->
-                    </tbody>
-                </table>
-
-=======
-                <div class="table-title">Scanned MIS Numbers</div>
-                <table class="mis-table">
+                <table class="mis-table" id="reportTable">
                     <thead>
                         <tr>
                             <th>Sl No</th>
-                            <th>QR Text</th>
-                            <th>Scan Time</th>
-                            <th>Action</th>
+                            <th>Date</th>
+                            <th>Work Order No</th>
+                            <th>Line</th>
+                            <th>FG Code</th>
+                            <th>Batch Qty</th>
+                            <th>Operation</th>
+                            <th>Operator</th>
+                            <th>Individual Qty</th>
                         </tr>
                     </thead>
-                    <tbody id="misTableBody">
-                        <!-- Dynamic rows will be added here -->
-                    </tbody>
+                    <tbody></tbody>
                 </table>
->>>>>>> de9b319 (old code)
-                <div class="mis-summary">
-                    <strong>Total Scanned: <span id="misCount">0</span> codes</strong>
-                </div>
-            </div>
-
-            <button type="submit" class="submit-button">
-                <span class="button-icon">💾</span>
-                Save
-            </button>
-        </form>
-    </div>
-
-    <!-- Manual Code Entry Modal -->
-    <div id="manualCodeModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Add Manual MIS Code</h3>
-                <span class="close-modal">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label for="manualMISCode">MIS Number:</label>
-                    <input type="text" id="manualMISCode" placeholder="Enter MIS number">
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="action-button secondary" id="cancelManualCode">Cancel</button>
-                <button type="button" class="action-button" id="saveManualCode">Add Code</button>
             </div>
         </div>
-    </div>
 
-    <!-- Camera Permission Modal -->
-    <div id="permissionModal" class="permission-modal">
-        <div class="permission-modal-content">
-            <div class="permission-modal-header">
-                <h3>Camera Access Required</h3>
-            </div>
-            <div class="permission-modal-body">
-                <p>This app needs access to your camera to scan QR codes.</p>
-                <p>Please allow camera permissions when prompted.</p>
-                <div class="scan-result scan-warning" style="margin-top: 15px;">
-                    💡 <strong>Tip:</strong> Make sure you're accessing this page via HTTPS
-                </div>
-            </div>
-            <div class="permission-modal-footer">
-                <button type="button" class="action-button" id="understandPermission">I Understand</button>
+
+
+        <!-- Popup Modal -->
+        <div id="popupOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:9999;">
+            <div id="popupBox" style="
+        background:#fff;
+        width:90%;
+        max-width:420px;
+        margin:15% auto;
+        padding:25px;
+        border-radius:10px;
+        text-align:center;
+        box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    ">
+                <h3 id="popupTitle" style="margin-bottom:10px;"></h3>
+                <div id="popupMessage" class="popup-message"></div>
+
+                <button onclick="closePopup()" style="
+            margin-top:20px;
+            padding:10px 25px;
+            border:none;
+            background:#27ae60;
+            color:white;
+            font-size:16px;
+            border-radius:6px;
+            cursor:pointer;
+        ">
+                    OK
+                </button>
             </div>
         </div>
-    </div>
-
-<<<<<<< HEAD
-=======
-    <div id="reader" style="width:300px;"></div>
-
-  
-
-
->>>>>>> de9b319 (old code)
-    <script>
-        // Global variables
-        let scannedMISCodes = [];
-        let html5QrCode = null;
-        let isCameraActive = false;
-
-        // Initialize the application
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('🏠 DOM loaded, initializing application...');
-            
-            setDefaultDate();
-            loadPartNumbers();
-            loadLineNames();
-            loadOperationNames();
-            loadEmployeeNames();
-            setupEventListeners();
-            updateMISCount();
-            
-            // Check if we're on HTTPS
-            if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
-                showMessage('⚠️ Camera may not work without HTTPS. For best results, use HTTPS.', 'warning');
-            }
-        });
-
-        // Set default date to today
-        function setDefaultDate() {
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('date').value = today;
-        }
-
-        // Load part numbers from database
-        async function loadPartNumbers() {
-            try {
-                const response = await fetch('/api/get_tr_item_codes');
-                const itemCodes = await response.json();
-                
-                const partNoSelect = document.getElementById('partNo');
-                partNoSelect.innerHTML = '<option value="">Select Part No</option>';
-                
-                if (itemCodes && itemCodes.length > 0) {
-                    itemCodes.forEach(row => {
-                        let code;
-                        if (typeof row === "string") {
-                            code = row;
-                        } else if (row && typeof row === "object") {
-                            code = row.ItemCode || row.itemcode || row.itemCode || row.code || Object.values(row)[0];
-                        } else if (Array.isArray(row)) {
-                            code = row[0];
-                        }
-
-                        if (!code) return;
-
-                        code = String(code).trim();
-                        const option = document.createElement('option');
-                        option.value = code;
-                        option.textContent = code;
-                        partNoSelect.appendChild(option);
-                    });
-                    showMessage(`Loaded ${itemCodes.length} TR items`, 'success');
-                }
-            } catch (error) {
-                console.error('Error loading part numbers:', error);
-                showMessage('Error loading part numbers', 'error');
-            }
-        }
-
-        // Load line names
-        async function loadLineNames() {
-            try {
-                const lineSelect = document.getElementById('line');
-                const response = await fetch('/api/get_line_name');
-                const lineNames = await response.json();
-
-                lineSelect.innerHTML = '<option value="">Select Line</option>';
-                
-                if (lineNames && lineNames.length > 0) {
-                    lineNames.forEach(line => {
-                        let name;
-                        if (typeof line === "string") {
-                            name = line;
-                        } else if (line && typeof line === "object") {
-                            name = line.LineName || line.linename || Object.values(line)[0];
-                        } else if (Array.isArray(line)) {
-                            name = line[0];
-                        }
-
-                        if (!name) return;
-
-                        name = String(name).trim();
-                        const option = document.createElement('option');
-                        option.value = name;
-                        option.textContent = name;
-                        lineSelect.appendChild(option);
-                    });
-                }
-            } catch (error) {
-                console.error('Error loading line names:', error);
-            }
-        }
-
-        // Load operation names
-        async function loadOperationNames() {
-            const dropdown = document.getElementById('operationName');
-            try {
-                const response = await fetch('/api/get_operation_name');
-                const operationNames = await response.json();
-
-                dropdown.innerHTML = '<option value="">Select Operation Name</option>';
-                
-                if (operationNames && operationNames.length > 0) {
-                    operationNames.forEach(name => {
-                        const option = document.createElement('option');
-                        option.value = name;
-                        option.textContent = name;
-                        dropdown.appendChild(option);
-                    });
-                }
-            } catch (error) {
-                console.error('Error loading operation names:', error);
-                dropdown.innerHTML = '<option value="">Error loading operations</option>';
-            }
-        }
-
-        // Load employee names
-        async function loadEmployeeNames() {
-            try {
-                const response = await fetch('/api/get_employee_name');
-                const employees = await response.json();
-
-                const employeeSelect = document.getElementById('employeeName');
-                employeeSelect.innerHTML = '<option value="">Select Employee Name</option>';
-
-                if (employees && employees.length > 0) {
-                    employees.forEach(emp => {
-                        const option = document.createElement('option');
-                        option.value = emp.EmpCode || emp.empCode || emp.code;
-                        option.textContent = emp.EmpName || emp.empName || emp.name;
-                        option.dataset.empCode = emp.EmpCode || emp.empCode || emp.code;
-                        employeeSelect.appendChild(option);
-                    });
-                }
-
-                // Store employees globally for lookup
-                window.employeeData = employees;
-
-            } catch (err) {
-                console.error('Error loading employees:', err);
-                showMessage('Error loading employee names', 'error');
-            }
-        }
-
-<<<<<<< HEAD
-        // Camera scanning functionality - MOBILE FIXED VERSION
-        async function startCameraScan() {
-            const cameraBtn = document.getElementById('cameraScanBtn');
-            const cameraContainer = document.getElementById('cameraContainer');
-            const scanResult = document.getElementById('scanResult');
-            
-            try {
-                // Show loading state
-                cameraBtn.classList.add('loading');
-                cameraBtn.innerHTML = '⏳';
-                
-                console.log('📱 Starting camera on mobile device...');
-                
-                // Check if we're on a mobile device
-                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-                console.log('📱 Is mobile device:', isMobile);
-                
-                cameraContainer.style.display = 'block';
-                scanResult.innerHTML = '<div class="scan-warning">🔄 Starting camera...</div>';
-                
-                // Initialize QR scanner
-                html5QrCode = new Html5Qrcode("qr-reader");
-                
-                const config = {
-                    fps: 10,
-                    qrbox: { width: 250, height: 250 },
-                    aspectRatio: 1.0
-                };
-
-                // Try different camera configurations for mobile
-                let cameraConfig = { facingMode: "environment" }; // Prefer back camera
-                
-                // Start scanning with better error handling
-                await html5QrCode.start(
-                    cameraConfig,
-                    config,
-                    onScanSuccess,
-                    onScanFailure
-                ).then(() => {
-=======
-        async function warmUpCameraPermission() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error("Camera API not supported");
-    }
-
-    const stream = await navigator.mediaDevices.getUserMedia({
-        video: true
-    });
-
-
-    // Immediately stop tracks (permission stays granted)
-    stream.getTracks().forEach(track => track.stop());
-}
 
 
 
 
-        // Camera scanning functionality
-        let html5QrCode;
-
-function startCameraScan() {
-    if (!Html5Qrcode) {
-        alert("QR library not loaded");
-        return;
-    }
-
-    html5QrCode = new Html5Qrcode("qr-reader");
-
-    Html5Qrcode.getCameras().then(devices => {
-        if (devices && devices.length) {
-            html5QrCode.start(
-                { facingMode: "environment" },
-                {
-                    fps: 10,
-                    qrbox: 250
-                },
-                qrCodeMessage => {
-                    console.log("QR Code:", qrCodeMessage);
-                },
-                errorMessage => {
-                    // ignore scan errors
-                }
-            );
-        } else {
-            alert("No camera found");
-        }
-    }).catch(err => {
-        console.error("Camera error:", err);
-        alert("Camera permission denied or not available");
-    });
-}
-
-                // Get available cameras
-const cameras = await Html5Qrcode.getCameras();
-
-if (!cameras || cameras.length === 0) {
-    throw new Error("No cameras found");
-}
-
-// Prefer BACK camera if available
-let cameraId = cameras[0].id;
-for (const cam of cameras) {
-    if (cam.label.toLowerCase().includes("back")) {
-        cameraId = cam.id;
-        break;
-    }
-}
-
-// Start scanner
-await html5QrCode.start(
-    cameraId,
-    {
-        fps: 10,
-        qrbox: { width: 250, height: 250 }
-    },
-    onScanSuccess,
-    onScanFailure
-);
+        <!--EDIT TAB CONTENT-->
+        <div id="editTab" class="tab-content">
+            <form id="edit_dataForm" method="post" novalidate>
 
 
-                .then(() => {
->>>>>>> de9b319 (old code)
-                    isCameraActive = true;
-                    cameraBtn.classList.remove('loading');
-                    cameraBtn.innerHTML = '📷';
-                    scanResult.innerHTML = '<div class="scan-success">✅ Camera active - Point at QR code</div>';
-                    console.log('✅ Camera started successfully');
-<<<<<<< HEAD
-=======
-                    cameraContainer.style.display = 'block';
+                <div class="edit_section-master">
+                    <div class="section">
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="date">Date *</label>
+                                    <input type="date" id="edit_date" name="date" required>
+                                </div>
+                            </div>
 
->>>>>>> de9b319 (old code)
-                });
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="workOrderNo">Work Order No *</label>
+                                    <select id="edit_workOrderNo" style="width:100%">
+                                        <option value="">-- Select Work Order No--</option>
+                                    </select>
+                                </div>
+                            </div>
 
-            } catch (error) {
-                console.error('❌ Error starting camera:', error);
-                cameraBtn.classList.remove('loading');
-                cameraBtn.innerHTML = '📷';
-                
-                // Show user-friendly error message
-                let errorMessage = 'Cannot access camera. ';
-                
-                if (error.name === 'NotAllowedError') {
-                    errorMessage += 'Camera permission was denied. Please allow camera access in your browser settings.';
-                    showPermissionModal();
-                } else if (error.name === 'NotFoundError') {
-                    errorMessage += 'No camera found on this device.';
-                } else if (error.name === 'NotSupportedError') {
-                    errorMessage += 'Camera not supported in this browser.';
-                } else if (error.name === 'NotReadableError') {
-                    errorMessage += 'Camera is already in use by another application.';
-                } else {
-                    errorMessage += 'Please try again or use manual entry.';
-                }
-                
-                scanResult.innerHTML = `<div class="scan-error">❌ ${errorMessage}</div>`;
-                showMessage(errorMessage, 'error');
-                
-                // Auto-close camera on error
-                setTimeout(stopCameraScan, 3000);
-            }
-        }
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="partNo">Part No *</label>
+                                    <input type="text" id="edit_partNo" name="partNo" readonly disabled>
+                                </div>
+                            </div>
+                        </div>
 
-        function showPermissionModal() {
-            document.getElementById('permissionModal').style.display = 'block';
-        }
-
-        function hidePermissionModal() {
-            document.getElementById('permissionModal').style.display = 'none';
-        }
-
-        function stopCameraScan() {
-            if (html5QrCode && isCameraActive) {
-                html5QrCode.stop().then(() => {
-                    html5QrCode.clear();
-                    html5QrCode = null;
-                    isCameraActive = false;
-                    console.log('📷 Camera stopped');
-                }).catch(err => {
-                    console.error('Error stopping camera:', err);
-                });
-            }
-            
-            document.getElementById('cameraContainer').style.display = 'none';
-            document.getElementById('cameraScanBtn').classList.remove('loading');
-            document.getElementById('cameraScanBtn').innerHTML = '📷';
-        }
-
-        function onScanSuccess(decodedText, decodedResult) {
-            console.log('✅ Scanned code:', decodedText);
-            
-            // Add the scanned code to the table
-            addMISCode(decodedText);
-            
-            // Show success message
-            const scanResult = document.getElementById('scanResult');
-            scanResult.innerHTML = `
-                <div class="scan-success">
-                    ✅ Code Scanned: ${decodedText}
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="line">Line *</label>
+                                    <input type="text" id="edit_line" name="line" readonly disabled>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="batchQty">Batch Qty *</label>
+                                    <input type="number" id="edit_batchQty" name="batchQty" readonly disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            `;
-            
-            // Stop camera after successful scan and show message for 2 seconds
-            setTimeout(() => {
-                stopCameraScan();
-                scanResult.innerHTML = '';
-            }, 2000);
-        }
 
-        function onScanFailure(error) {
-            // Don't show errors here as they're frequent during scanning
-            // console.log('Scan failure (normal):', error);
-        }
+                <div class="edit_section-operation">
+                    <!-- Employee Operations Selection -->
+                    <div class="section">
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="edit_operationName">Operation Name *</label>
+                                    <select id="edit_operationName" name="edit_operationName" required>
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="edit_operatorName">Operator Name *</label>
+                                    <select id="edit_operatorName" name="edit_operatorName" required>
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-        // Add MIS code to table
-        function addMISCode(code) {
-            if (!code || !code.trim()) return;
-            
-            // Check for duplicates
-            if (scannedMISCodes.some(item => item.code === code)) {
-                showMessage('This code has already been scanned!', 'error');
-                return;
+                <div style="text-align:center; margin-bottom:15px;">
+                    <button type="button" class="action-button" onclick="addEditOperation()">
+                        ➕ Add
+                    </button>
+                </div>
+
+                <div class="edit_mis-table-container">
+                    <table id="edit_operationTable" border="1" style="border-collapse: collapse; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Sl No</th>
+                                <th>Operation</th>
+                                <th>Operator Name</th>
+                                <th>Individual Qty</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody> 
+                            <!-- Rows will be added here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" class="submit-button" id="editUpdateBtn">
+                    💾 Update
+                </button>
+
+
+
+            </form>
+        </div>
+
+
+
+        <script>
+
+
+
+//sets today's date in the date field of the entry tab when the page loads
+            function setTodayDate() {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                document.getElementById("date").value = `${yyyy}-${mm}-${dd}`;
             }
-            
-            const misCode = {
-                id: Date.now(), // Unique ID
-                sinNo: scannedMISCodes.length + 1,
-                code: code.trim(),
-                scanTime: new Date().toLocaleTimeString()
-            };
-            
-            scannedMISCodes.push(misCode);
-            updateMISTable();
-            updateMISCount();
-            showMessage(`Code "${code}" added successfully!`, 'success');
-        }
 
-        // Remove MIS code from table
-        function removeMISCode(id) {
-            scannedMISCodes = scannedMISCodes.filter(item => item.id !== id);
-            updateMISTable();
-            updateMISCount();
-            showMessage('Code removed successfully!', 'success');
-        }
 
-        // Update MIS table
-        function updateMISTable() {
-            const tbody = document.getElementById('misTableBody');
-            tbody.innerHTML = '';
-            
-            scannedMISCodes.forEach((item, index) => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${index + 1}</td>
-                    <td><strong>${item.code}</strong></td>
-                    <td>${item.scanTime}</td>
-                    <td>
-                        <button type="button" class="remove-row-btn" onclick="removeMISCode(${item.id})">
-                            Remove
-                        </button>
-                    </td>
-                `;
-                tbody.appendChild(row);
-            });
-        }
+            // GLOBALS
 
-        // Update MIS count
-        function updateMISCount() {
-            document.getElementById('misCount').textContent = scannedMISCodes.length;
-        }
-
-        // Clear all MIS codes
-        function clearMISTable() {
-            if (scannedMISCodes.length === 0) {
-                showMessage('No codes to clear!', 'error');
-                return;
+            /*---------------------------------------
+                SEARCH HIGHLIGHTING FUNCTION
+            ---------------------------------------*/
+            function highlightSearchTerm(text, term) {
+                if (!term) return text;
+                var regex = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+                return text.replace(regex, '$1');
             }
-            
-            if (confirm(`Are you sure you want to clear all ${scannedMISCodes.length} scanned codes?`)) {
-                scannedMISCodes = [];
-                updateMISTable();
-                updateMISCount();
-                showMessage('All codes cleared!', 'success');
-            }
-        }
 
-        // Manual code entry
-        function openManualCodeModal() {
-            document.getElementById('manualCodeModal').style.display = 'block';
-            document.getElementById('manualMISCode').value = '';
-            document.getElementById('manualMISCode').focus();
-        }
+            /*---------------------------------------
+                FETCH ITEM CODES FROM FINISHEDGOODSMASTER 
+            ---------------------------------------*/
+            document.addEventListener("DOMContentLoaded", function () {
 
-        function closeManualCodeModal() {
-            document.getElementById('manualCodeModal').style.display = 'none';
-        }
+                setTodayDate();
+                setEditTodayDate();
+                fetchNextWorkOrderNo();   // ✅ AUTO-FILL
 
-        function saveManualCode() {
-            const codeInput = document.getElementById('manualMISCode');
-            const code = codeInput.value.trim();
-            
-            if (!code) {
-                showMessage('Please enter a code!', 'error');
-                return;
-            }
-            
-            addMISCode(code);
-            closeManualCodeModal();
-        }
-
-<<<<<<< HEAD
-=======
-        // Upload QR Code functionality
-        function setupUploadQrCode() {
-            const uploadBtn = document.getElementById('uploadQrBtn');
-            const fileInput = document.getElementById('uploadQrInput');
-            
-            uploadBtn.addEventListener('click', () => {
-                fileInput.click();
-            });
-            
-            fileInput.addEventListener('change', function(event) {
-                const file = event.target.files[0];
-                if (!file) return;
-                
-                console.log('📁 File selected:', file.name);
-                
-                // Show loading message
-                showMessage('Processing QR code image...', 'warning');
-                
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const img = new Image();
-                    img.onload = function() {
-                        try {
-                            // Create canvas for image processing
-                            const canvas = document.createElement('canvas');
-                            const ctx = canvas.getContext('2d');
-                            
-                            // Resize large images to avoid memory issues
-                            const maxSize = 800;
-                            let width = img.width;
-                            let height = img.height;
-                            
-                            if (width > maxSize || height > maxSize) {
-                                const scale = Math.min(maxSize / width, maxSize / height);
-                                width = Math.floor(width * scale);
-                                height = Math.floor(height * scale);
+                // Fetch all data first, then initialize Select2
+                Promise.all([
+                    fetchItemCodes(),
+                    fetchLineNames(),
+                    fetchOperationNames(),
+                    fetchOperators()
+                ]).then(() => {
+                    // Initialize Select2 on select elements for searchable dropdowns after data is loaded
+                    $('#partNo').select2({
+                        allowClear: false,
+                        matcher: function (params, data) {
+                            // Custom matcher for case-insensitive multi-word search
+                            if ($.trim(params.term) === '') {
+                                return data;
                             }
-                            
-                            canvas.width = width;
-                            canvas.height = height;
-                            ctx.drawImage(img, 0, 0, width, height);
-                            
-                            // Get image data for QR code scanning
-                            const imageData = ctx.getImageData(0, 0, width, height);
-                            
-                            // Use jsQR to decode the QR code
-                            const code = jsQR(imageData.data, imageData.width, imageData.height, {
-                                inversionAttempts: "dontInvert",
-                            });
-                            
-                            if (code && code.data) {
-                                const qrText = code.data.trim();
-                                console.log('✅ QR Code detected:', qrText);
-                                addMISCode(qrText);
-                                showMessage('QR code scanned successfully from image!', 'success');
-                            } else {
-                                console.warn('❌ No QR code detected in the image');
-                                showMessage('No QR code found in the image. Please try a clearer image.', 'error');
+                            if (typeof data.text === 'undefined') {
+                                return null;
                             }
-                        } catch (error) {
-                            console.error('Error processing QR code image:', error);
-                            showMessage('Error processing QR code image', 'error');
+                            var searchTerms = params.term.toLowerCase().split(/\s+/);
+                            var text = data.text.toLowerCase();
+                            return searchTerms.every(function (term) {
+                                return text.indexOf(term) > -1;
+                            }) ? data : null;
+                        },
+                        templateResult: function (result) {
+                            if (!result.id) return result.text;
+                            return highlightSearchTerm(result.text, $('#partNo').data('select2').$dropdown.find('input').val());
                         }
-                    };
-                    img.src = e.target.result;
-                };
-                
-                reader.onerror = function() {
-                    console.error('Error reading file');
-                    showMessage('Error reading file', 'error');
-                };
-                
-                reader.readAsDataURL(file);
-                
-                // Reset file input
-                fileInput.value = '';
+                    });
+                    $('#line').select2({
+                        allowClear: false,
+                        matcher: function (params, data) {
+                            // Custom matcher for case-insensitive multi-word search
+                            if ($.trim(params.term) === '') {
+                                return data;
+                            }
+                            if (typeof data.text === 'undefined') {
+                                return null;
+                            }
+                            var searchTerms = params.term.toLowerCase().split(/\s+/);
+                            var text = data.text.toLowerCase();
+                            return searchTerms.every(function (term) {
+                                return text.indexOf(term) > -1;
+                            }) ? data : null;
+                        },
+                        templateResult: function (result) {
+                            if (!result.id) return result.text;
+                            return highlightSearchTerm(result.text, $('#line').data('select2').$dropdown.find('input').val());
+                        }
+                    });
+                    $('#operationName').select2({
+                        allowClear: false,
+                        matcher: function (params, data) {
+                            // Custom matcher for case-insensitive multi-word search
+                            if ($.trim(params.term) === '') {
+                                return data;
+                            }
+                            if (typeof data.text === 'undefined') {
+                                return null;
+                            }
+                            var searchTerms = params.term.toLowerCase().split(/\s+/);
+                            var text = data.text.toLowerCase();
+                            return searchTerms.every(function (term) { 
+                                return text.indexOf(term) > -1;
+                            }) ? data : null;
+                        },
+                        templateResult: function (result) {
+                            if (!result.id) return result.text;
+                            return highlightSearchTerm(result.text, $('#operationName').data('select2').$dropdown.find('input').val());
+                        }
+                    });
+                    $('#operatorName').select2({
+                        allowClear: false,
+                        matcher: function (params, data) {
+                            // Custom matcher for case-insensitive multi-word search
+                            if ($.trim(params.term) === '') {
+                                return data;
+                            }
+                            if (typeof data.text === 'undefined') {
+                                return null;
+                            }
+                            var searchTerms = params.term.toLowerCase().split(/\s+/); 
+                            var text = data.text.toLowerCase();
+                            return searchTerms.every(function (term) {
+                                return text.indexOf(term) > -1;
+                            }) ? data : null;
+                        },
+                        templateResult: function (result) {
+                            if (!result.id) return result.text;
+                            return highlightSearchTerm(result.text, $('#operatorName').data('select2').$dropdown.find('input').val());
+                        }
+                    });
+                });
             });
-        }
 
->>>>>>> de9b319 (old code)
-        // Employee table functionality
-        function setupEmployeeTable() {
-            const operationSelect = document.getElementById('operationName');
-            const employeeSelect = document.getElementById('employeeName');
-            const tableBody = document.getElementById('employeeTableBody');
-            let slNo = 1;
+            // Submit form via fetch and save work order
+            document.getElementById('dataForm').addEventListener('submit', function (e) {
+                e.preventDefault();
 
-            employeeSelect.addEventListener('change', function() {
-                const selectedOperation = operationSelect.value;
-                const selectedEmployee = employeeSelect.options[employeeSelect.selectedIndex].text;
-                const selectedEmpCode = this.value;
+                const msgArea = document.getElementById('messageArea');
+                msgArea.innerHTML = '';
 
-                if (!selectedOperation || !selectedEmployee) {
-                    showMessage('Please select both operation and employee!', 'error');
+                const tableOperations = getOperationTableData(); 
+
+                if (tableOperations.length === 0) {
+                    showPopup(
+                        "Warning",
+                        "Please enter all required fields.",
+                        "warning"
+                    );
+
                     return;
                 }
 
-                // Check for duplicates
-                const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(
-                    row => row.cells[2].textContent === selectedEmployee
+                const payload = {
+                    date: document.getElementById('date').value,
+                    partNo: document.getElementById('partNo').value,
+                    line: document.getElementById('line').value,
+                    batchQty: document.getElementById('batchQty').value,
+                    workOrderNo: document.getElementById('workOrderNo').value,
+                    operations: tableOperations   // ✅ FROM TABLE
+                };
+
+                // -----------------------------
+                // VALIDATION
+                // -----------------------------
+                const fields = [
+                    { key: 'date', label: 'Date' },
+                    { key: 'partNo', label: 'Part No' },
+                    { key: 'line', label: 'Line' },
+                    { key: 'batchQty', label: 'Batch Qty' },
+                    { key: 'workOrderNo', label: 'Work Order No' },
+
+                ];
+
+                const missing = fields.filter(f => !payload[f.key]);
+
+                if (missing.length > 0) {
+                    showPopup(
+                        "Warning",
+                        `Please fill the following fields: ${missing.map(f => f.label).join(', ')}`,
+                        "warning"
+                    );
+
+
+                    document.getElementById(missing[0].key)?.focus();
+
+                    return;
+                }
+
+                // ❌ BATCH QTY CHECK
+                if (parseInt(payload.batchQty) < 1) {
+                    showPopup(
+                        "Warning",
+                        "Batch Qty must be greater than 0",
+                        "warning"
+                    );
+                    document.getElementById('batchQty').focus();
+                    return;
+                }
+
+
+                console.log("Operations payload:", tableOperations);
+
+                const invalidQty = tableOperations.some(op =>
+                    op.individualQty === ""
                 );
 
-                if (existingRow) {
-                    showMessage('Employee already added!', 'error');
+                /*if (invalidQty) {
+                    showPopup(
+                        "Validation Error",
+                        "Please enter Individual Qty",
+                        "warning"
+                    );
+                    return;
+                }*/
+
+                // -----------------------------
+                // SAVE
+                // -----------------------------
+                fetch('/api/save_work_order/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                })
+                    .then(res => {
+                        if (!res.ok) throw new Error('Server error');
+                        return res.json();
+                    })
+                    .then(data => {
+                        if (!data.success) {
+
+                            // 🔥 DUPLICATE WORK ORDER
+                            if (data.errorType === "DUPLICATE_WORKORDER") {
+                                showPopup(
+                                    "Duplicate Work Order",
+                                    data.message,
+                                    "warning"
+                                );
+
+                                // 🔁 Regenerate next Work Order No
+                                fetchNextWorkOrderNo();
+
+                                return;
+                            }
+
+                            // ❌ OTHER ERRORS
+                            showPopup(
+                                "Error",
+                                data.message || "Save failed",
+                                "error"
+                            );
+                            return;
+                        }
+
+
+                        const operationSummary = tableOperations
+                            .map((op, i) => `
+        <tr>
+            <td>${i + 1}</td>
+            <td>${op.operationName}</td>
+            <td>${op.operatorName}</td>
+            <td>${op.individualQty}</td>
+        </tr>
+    `)
+                            .join("");
+
+                        const successHtml = `
+    <div style="text-align:left; font-size:14px;">
+        <p><b>Date:</b> ${payload.date}</p>
+        <p><b>Work Order No:</b> ${data.workOrderNo}</p>
+        <p><b>Part No:</b> ${payload.partNo}</p>
+        <p><b>Line:</b> ${payload.line}</p>
+        <p><b>Batch Qty:</b> ${payload.batchQty}</p>
+
+        <hr style="margin:10px 0;">
+
+        <b>Operations Saved:</b>
+        <table style="width:100%; border-collapse:collapse; margin-top:8px;">
+            <thead>
+                <tr style="background:#f2f2f2;">
+                    <th style="border:1px solid #ccc; padding:6px;">Sl No</th>
+                    <th style="border:1px solid #ccc; padding:6px;">Operation</th>
+                    <th style="border:1px solid #ccc; padding:6px;">Operator</th>
+                    <th style="border:1px solid #ccc; padding:6px;">Individual Qty</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${operationSummary}
+            </tbody>
+        </table>
+    </div>
+`;
+
+                        showPopup(
+                            "Success",
+                            successHtml,
+                            "success"
+                        );
+
+
+                        // -----------------------------
+                        // RESET FIELDS
+                        // -----------------------------
+                        $('#partNo').val('').trigger('change');
+                        $('#line').val('').trigger('change');
+                        $('#operationName').val('').trigger('change');
+                        $('#operatorName').val('').trigger('change');
+                        document.getElementById('batchQty').value = '';
+                        document.getElementById('workOrderNo').value = '';
+                        document.querySelector("#operationTable tbody").innerHTML = "";
+
+
+                        setTodayDate();
+                        fetchNextWorkOrderNo();   // ✅ NEXT NUMBER
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        msgArea.innerHTML = `
+            <div class="message error">
+                ${err.message}
+            </div>
+        `;
+                    });
+            });
+
+
+            function fetchItemCodes() {
+                return fetch("/api/get_tr_item_codes/")
+                    .then(response => response.json())
+                    .then(data => {
+                        const partNoSelect = document.getElementById("partNo");
+                        if (!partNoSelect) return;
+
+                        // Keep the first placeholder option, remove any others
+                        while (partNoSelect.options.length > 1) {
+                            partNoSelect.remove(1);
+                        }
+
+                        if (!data || data.length === 0) {
+                            console.warn("No item codes returned from server");
+                            return;
+                        }
+
+                        data.forEach(itemCode => {
+                            const option = document.createElement("option");
+                            option.value = itemCode;
+                            option.textContent = itemCode;
+                            partNoSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error("Error fetching item codes:", error);
+                        const msgArea = document.getElementById('messageArea');
+                        if (msgArea) {
+                            msgArea.innerHTML = '<div class="message error">Failed to load Part Numbers</div>';
+                        }
+                    });
+            }
+
+            function fetchLineNames() {
+                return fetch("/api/get_line_name/")
+                    .then(response => response.json())
+                    .then(data => {
+                        const lineSelect = document.getElementById("line");
+                        if (!lineSelect) return;
+
+                        // Keep the first placeholder option, remove any others
+                        while (lineSelect.options.length > 1) {
+                            lineSelect.remove(1);
+                        }
+
+                        if (!data || data.length === 0) {
+                            console.warn("No line names returned from server");
+                            return;
+                        }
+
+                        data.forEach(name => {
+                            const option = document.createElement("option");
+                            option.value = name;
+                            option.textContent = name;
+                            lineSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error("Error fetching line names:", error);
+                        const msgArea = document.getElementById('messageArea');
+                        if (msgArea) {
+                            msgArea.innerHTML = '<div class="message error">Failed to load Lines</div>';
+                        }
+                    });
+            }
+
+            function fetchOperationNames() {
+                return fetch("/api/get_operation_name/")
+                    .then(response => response.json())
+                    .then(data => {
+                        const opSelect = document.getElementById("operationName");
+                        if (!opSelect) return;
+
+                        while (opSelect.options.length > 1) {
+                            opSelect.remove(1);
+                        }
+
+                        if (!data || data.length === 0) {
+                            console.warn("No operation names returned from server");
+                            return;
+                        }
+
+                        data.forEach(name => {
+                            const option = document.createElement("option");
+                            option.value = name;
+                            option.textContent = name;
+                            opSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error("Error fetching operation names:", error);
+                        const msgArea = document.getElementById('messageArea');
+                        if (msgArea) {
+                            msgArea.innerHTML = '<div class="message error">Failed to load Operations</div>';
+                        }
+                    });
+            }
+
+            function fetchOperators() {
+                fetch("/api/get_operator_name/")
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error("HTTP error " + response.status);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        const empSelect = document.getElementById("operatorName");
+                        if (!empSelect) return;
+
+                        // Clear old options except first
+                        while (empSelect.options.length > 1) {
+                            empSelect.remove(1);
+                        }
+
+                        if (!data || data.length === 0) {
+                            console.warn("No operators returned from server");
+                            return;
+                        }
+
+                        data.forEach(obj => {
+                            const name = obj.OperatorName || '';
+                            const code = obj.Empcode || '';
+
+                            const option = document.createElement("option");
+                            option.value = code;
+                            option.textContent = `${name} (${code})`;
+
+                            empSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error("Error fetching Operators name:", error);
+                        const msgArea = document.getElementById("messageArea");
+                        if (msgArea) {
+                            msgArea.innerHTML =
+                                '<div class="message error">Failed to load Operator names</div>';
+                        }
+                    });
+            }
+
+            function initSelect2() {
+                $('#operatorName').select2({
+                    allowClear: false,
+                    minimumResultsForSearch: 0, // ALWAYS show search box
+                    width: '100%',
+                    dropdownAutoWidth: true
+                });
+
+
+                $('#operationName').select2({
+                    allowClear: false,
+                    width: '100'
+                });
+            }
+
+            $(document).on('select2:open', () => {
+                setTimeout(() => {
+                    const searchField = document.querySelector('.select2-container--open .select2-search__field');
+                    if (searchField) {
+                        searchField.focus();
+                    }
+                }, 50);
+            });
+
+            function fetchNextWorkOrderNo() {
+                fetch('/api/get_next_workorderno/')
+                    .then(res => {
+                        if (!res.ok) {
+                            throw new Error("HTTP " + res.status);
+                        }
+                        return res.json();
+                    })
+                    .then(data => {
+                        console.log("Work order API response:", data);
+
+                        if (data.success && data.nextWorkOrderNo) {
+                            document.getElementById('workOrderNo').value =
+                                data.nextWorkOrderNo;
+                        } else {
+                            console.error("Work order API failed:", data.error);
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Work order fetch error:", err);
+                    });
+            }
+
+
+
+            function addToTable() {
+                const operationSelect = document.getElementById("operationName");
+                const operatorSelect = document.getElementById("operatorName");
+
+                const operationText = operationSelect.options[operationSelect.selectedIndex]?.text;
+                const operatorText = operatorSelect.options[operatorSelect.selectedIndex]?.text;
+
+                const operationValue = operationSelect.value;
+                const operatorValue = operatorSelect.value;
+
+                if (!operationValue || !operatorValue) {
+                    alert("Please select both Operation Name and Operator Name");
                     return;
                 }
 
-                // Add new row
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${slNo++}</td>
-                    <td>${selectedOperation}</td>
-                    <td>${selectedEmployee}</td>
-                    <td>${selectedEmpCode}</td>
+                const tbody = document.querySelector("#operationTable tbody");
+
+                // ❌ Prevent duplicate operation + operator
+                for (let row of tbody.rows) {
+                    if (
+                        row.dataset.operationName === operationValue &&
+                        row.dataset.operatorId === operatorValue
+                    ) {
+                        alert("This operation and operator already added");
+                        return;
+                    }
+                }
+
+                const row = tbody.insertRow();
+
+                // Sl No
+                row.insertCell(0).innerText = tbody.rows.length;
+
+                // Operation
+                row.insertCell(1).innerText = operationText;
+
+                // Operator
+                row.insertCell(2).innerText = operatorText;
+
+                // ✅ Individual Qty Input
+                const qtyCell = row.insertCell(3);
+                qtyCell.innerHTML = `
+                    <input type="number"
+                        class="form-control individual-qty"
+                        id="individual-qty",
+                        placeholder="Enter Qty">
                 `;
-                tableBody.appendChild(row);
 
-                // Clear selections
-                operationSelect.value = '';
-                employeeSelect.value = '';
 
-                showMessage('Employee added to table!', 'success');
-            });
-        }
+                // Action (Remove button)
+                const actionCell = row.insertCell(4);
+                actionCell.innerHTML = `
+        <button type="button" class="remove-row-btn" onclick="removeRow(this)">
+            ❌
+        </button>
+    `;
 
-        // Form submission
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            
-            // Basic validation
-            const requiredFields = ['date', 'partNo', 'line', 'batchQty'];
-            for (let field of requiredFields) {
-                if (!document.getElementById(field).value) {
-                    showMessage(`Please fill in ${field}`, 'error');
+                // Store IDs safely
+                row.dataset.operationName = operationText;
+                row.dataset.operatorId = operatorValue;
+
+                // Reset Select2 dropdowns
+                $('#operationName').val('').trigger('change');
+                $('#operatorName').val('').trigger('change');
+            }
+
+            function getOperationTableData() {
+                const rows = document.querySelectorAll("#operationTable tbody tr");
+                const data = [];
+
+                // ✅ Define qtyInput
+                
+
+
+                rows.forEach(row => {
+
+                    const qtyInput = row.querySelector(".individual-qty");
+
+                    data.push({
+                        operationName: row.dataset.operationName, // ✅ EXACT selected value
+                        operatorId: row.dataset.operatorId,
+                        operatorName: row.cells[2].innerText,
+                        individualQty: qtyInput ? qtyInput.value.trim() : ""
+                    });
+                });
+
+                return data;
+            }
+
+            function removeRow(btn) {
+                const row = btn.closest("tr");
+                const tbody = row.parentNode;
+
+                row.remove();
+
+                // 🔢 Reorder serial numbers
+                Array.from(tbody.rows).forEach((r, index) => {
+                    r.cells[0].innerText = index + 1;
+                });
+            }
+
+            function showPopup(title, message, type = 'success') {
+                document.getElementById('popupTitle').innerText = title;
+                document.getElementById('popupMessage').innerHTML = message; // ✅ innerHTML
+
+                const box = document.getElementById('popupBox');
+
+                if (type === 'success') {
+                    box.style.borderLeft = '6px solid #27ae60';
+                } else if (type === 'warning') {
+                    box.style.borderLeft = '6px solid #f39c12';
+                } else {
+                    box.style.borderLeft = '6px solid #e74c3c';
+                }
+
+                document.getElementById('popupOverlay').style.display = 'block';
+            }
+
+
+            function closePopup() {
+                document.getElementById('popupOverlay').style.display = 'none';
+            }
+
+
+
+
+            function loadReport() {
+                const start = document.getElementById("reportStart").value;
+                const end = document.getElementById("reportEnd").value;
+                const woNo = document.getElementById("reportWorkOrderNo").value;
+
+                if (!start || !end) {
+                    alert("Please select Start and End dates");
                     return;
                 }
-            }
 
-            if (scannedMISCodes.length === 0) {
-                showMessage('Please scan at least one MIS code!', 'error');
-                return;
-            }
-
-            // Prepare form data
-            const formData = {
-                date: document.getElementById('date').value,
-                partNo: document.getElementById('partNo').value,
-                line: document.getElementById('line').value,
-                batchQty: document.getElementById('batchQty').value,
-                operation: document.getElementById('operationName').value,
-                employeeName: document.getElementById('employeeName').value,
-                scannedCodes: scannedMISCodes,
-                employeeRows: Array.from(document.querySelectorAll('#employeeTableBody tr')).map(row => ({
-                    slNo: row.cells[0].textContent,
-                    operation: row.cells[1].textContent,
-                    employeeName: row.cells[2].textContent,
-                    employeeCode: row.cells[3].textContent
-                }))
-            };
-
-            console.log('Form data to submit:', formData);
-            
-            // Here you would typically send to backend
-            // await fetch('/api/save_work_order', {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json' },
-            //     body: JSON.stringify(formData)
-            // });
-
-            showMessage('Work order saved successfully!', 'success');
-            
-            // Optional: Reset form after success
-            setTimeout(() => {
-                document.getElementById('dataForm').reset();
-                setDefaultDate();
-                scannedMISCodes = [];
-                updateMISTable();
-                updateMISCount();
-                document.getElementById('employeeTableBody').innerHTML = '';
-            }, 2000);
-        }
-
-        // Message display
-        function showMessage(message, type) {
-            const messageArea = document.getElementById('messageArea');
-            messageArea.innerHTML = `<div class="message ${type}">${message}</div>`;
-            setTimeout(() => {
-                messageArea.innerHTML = '';
-            }, 5000);
-        }
-
-        // Event listeners
-        function setupEventListeners() {
-            // Camera buttons
-            document.getElementById('cameraScanBtn').addEventListener('click', startCameraScan);
-            document.getElementById('closeCamera').addEventListener('click', stopCameraScan);
-            document.getElementById('stopCamera').addEventListener('click', stopCameraScan);
-            
-            // Manual code buttons
-            document.getElementById('addManualCode').addEventListener('click', openManualCodeModal);
-            document.getElementById('cancelManualCode').addEventListener('click', closeManualCodeModal);
-            document.getElementById('saveManualCode').addEventListener('click', saveManualCode);
-            
-            // Clear table button
-            document.getElementById('clearMISTable').addEventListener('click', clearMISTable);
-            
-            // Form submission
-            document.getElementById('dataForm').addEventListener('submit', handleFormSubmit);
-            
-            // Permission modal
-            document.getElementById('understandPermission').addEventListener('click', hidePermissionModal);
-            
-            // Modal close handlers
-            document.querySelector('.close-modal').addEventListener('click', closeManualCodeModal);
-            
-<<<<<<< HEAD
-=======
-            // Upload QR code functionality
-            setupUploadQrCode();
-            
->>>>>>> de9b319 (old code)
-            // Close modal on outside click
-            window.addEventListener('click', (e) => {
-                const modal = document.getElementById('manualCodeModal');
-                if (e.target === modal) {
-                    closeManualCodeModal();
+                // ✅ If Work Order selected → load by WO No
+                if (woNo) {
+                    fetch(`/api/workorder_report_by_no/?workOrderNo=${woNo}`)
+                        .then(res => res.json())
+                        .then(renderReportTable);
+                    return;
                 }
-                const permissionModal = document.getElementById('permissionModal');
-                if (e.target === permissionModal) {
-                    hidePermissionModal();
+
+                // ✅ Else → load date range report
+                fetch(`/api/workorder_report/?start=${start}&end=${end}`)
+                    .then(res => res.json())
+                    .then(renderReportTable);
+            }
+
+            function renderReportTable(data) {
+                const tbody = document.querySelector("#reportTable tbody");
+                tbody.innerHTML = "";
+
+                if (!data.success || !data.data || data.data.length === 0) {
+                    tbody.innerHTML =
+                        `<tr><td colspan="8" style="text-align:center;">No data found</td></tr>`;
+                    return;
+                }
+
+                data.data.forEach(row => {
+                    tbody.innerHTML += `
+            <tr>
+                <td>${row.slno}</td>
+                <td>${formatDate(row.date)}</td>
+                <td>${row.workOrderNo}</td>
+                <td>${row.line}</td>
+                <td>${row.fgCode}</td>
+                <td>${row.batchQty}</td>
+                <td>${row.operationName}</td>
+                <td>${row.operator}</td>
+                <td>${row.individualQty}</td>
+            </tr>
+        `;
+                });
+            }
+
+
+            function loadWorkOrders() {
+                const start = document.getElementById("reportStart").value;
+                const end = document.getElementById("reportEnd").value;
+
+                if (!start || !end) return;
+
+                fetch(`/api/workorders_by_date/?start=${start}&end=${end}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        const ddl = $('#reportWorkOrderNo');
+
+                        // Clear dropdown
+                        ddl.empty().append(
+                            new Option('-- Select Work Order --', '')
+                        );
+
+                        if (!data.success || !data.data) return;
+
+                        data.data.forEach(wo => {
+                            ddl.append(new Option(wo, wo));
+                        });
+
+                        // 🔥 Refresh Select2
+                        ddl.trigger('change.select2');
+                    })
+                    .catch(err => {
+                        console.error("Failed to load work orders:", err);
+                    });
+            }
+
+            document.getElementById("reportStart").addEventListener("change", loadWorkOrders);
+            document.getElementById("reportEnd").addEventListener("change", loadWorkOrders);
+
+            function formatDate(dateStr) {
+                const d = new Date(dateStr);
+                if (isNaN(d)) return dateStr;
+
+                const dd = String(d.getDate()).padStart(2, '0');
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                const yyyy = d.getFullYear();
+
+                return `${dd}/${mm}/${yyyy}`;
+            }
+            $('#reportWorkOrderNo').select2({
+                placeholder: '-- Select Work Order --',
+                allowClear: true,
+                width: '100%',
+                minimumResultsForSearch: 0,
+                matcher: function (params, data) {
+                    if ($.trim(params.term) === '') return data;
+                    if (!data.text) return null;
+                    return data.text.toLowerCase().includes(params.term.toLowerCase())
+                        ? data
+                        : null;
                 }
             });
+            $('#reportWorkOrderNo').on('select2:select', function (e) {
+                const woNo = e.params.data.id;
+                if (!woNo) return;
 
-            // Setup employee table
-            setupEmployeeTable();
-        }
+                fetch(`/api/workorder_report_by_no/?workOrderNo=${woNo}`)
+                    .then(res => res.json())
+                    .then(renderReportTable)
+                    .catch(err => console.error(err));
+            });
 
-        // Make functions globally available
-        window.removeMISCode = removeMISCode;
-    </script>
+
+            function setReportTodayDate() {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+
+                document.getElementById("reportStart").value = `${yyyy}-${mm}-${dd}`;
+                document.getElementById("reportEnd").value = `${yyyy}-${mm}-${dd}`;
+            }
+
+
+
+
+
+
+            //EDIT TAB CONTENT  
+
+            function initEditSelect2() {
+                $('#edit_operationName').select2({
+                    width: '100%',
+                    allowClear: false
+                });
+
+                $('#edit_operatorName').select2({
+                    width: '100%',
+                    allowClear: false
+                });
+
+                $('#edit_workOrderNo').select2({
+                    //placeholder: '-- Select Work Order No--',
+                    width: '100%'
+                });
+            }
+
+
+            function showTab(tabId, el) {
+                document.querySelectorAll('.tab-content')
+                    .forEach(t => t.classList.remove('active'));
+
+                document.querySelectorAll('.tab-btn')
+                    .forEach(b => b.classList.remove('active'));
+
+                document.getElementById(tabId).classList.add('active');
+                el.classList.add('active');
+
+                if (tabId === 'editTab') {
+
+
+                    // 🔴 RESET EVERYTHING (CRITICAL)
+                    selectedWorkOrderNo = null;
+                    $('#edit_workOrderNo').val('').trigger('change');
+
+                    document.querySelector("#edit_operationTable tbody").innerHTML = "";
+
+                    setEditTodayDate();
+                    loadEditWorkOrders();
+
+                    Promise.all([
+                        fetchEditOperationNames(),
+                        fetchEditOperators()
+                    ]).then(() => {
+                        initEditSelect2();
+                    });
+
+                }
+
+                if (tabId === 'reportTab') {
+                    setReportTodayDate();
+                    loadWorkOrders();
+                }
+            }
+
+
+
+            function setEditTodayDate() {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                document.getElementById("edit_date").value = `${yyyy}-${mm}-${dd}`;
+            }
+
+            $('#edit_workOrderNo').on('change', function () {
+                const wo = this.value;
+                if (!wo) return;
+
+                fetch(`/api/get_workorder_details/?workOrderNo=${encodeURIComponent(wo)}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (!data.success) {
+                            showPopup("Error", data.error, "error");
+                            return;
+                        }
+
+                        const d = data.data;
+
+                        //document.getElementById("edit_date").value = d.date;
+                        document.getElementById("edit_partNo").value = d.partNo;
+                        document.getElementById("edit_line").value = d.line;
+                        document.getElementById("edit_batchQty").value = d.batchQty;
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        showPopup("Error", "Failed to load work order details", "error");
+                    });
+            });
+
+
+            function loadEditWorkOrders() {
+                fetch('/api/get_all_workorders/')
+                    .then(r => r.json())
+                    .then(d => {
+                        const ddl = $('#edit_workOrderNo');
+                        ddl.empty().append(new Option('', ''));
+
+                        d.data.forEach(wo => ddl.append(new Option(wo, wo)));
+
+                        ddl.select2({
+
+                            //allowClear: true,
+                            width: '100%'
+                        });
+                    });
+            }
+
+            function fetchEditOperationNames() {
+                return fetch("/api/get_operation_name/")
+                    .then(res => res.json())
+                    .then(data => {
+                        const ddl = document.getElementById("edit_operationName");
+
+                        while (ddl.options.length > 1) ddl.remove(1);
+
+                        data.forEach(name => {
+                            ddl.append(new Option(name, name));
+                        });
+                    });
+            }
+
+            function fetchEditOperators() {
+                return fetch("/api/get_operator_name/")
+                    .then(res => res.json())
+                    .then(data => {
+                        const ddl = document.getElementById("edit_operatorName");
+
+                        while (ddl.options.length > 1) ddl.remove(1);
+
+                        data.forEach(o => {
+                            ddl.append(
+                                new Option(`${o.OperatorName} (${o.Empcode})`, o.Empcode)
+                            );
+                        });
+                    });
+            }
+
+
+
+            function addEditOperation() {
+                const operationSelect = document.getElementById("edit_operationName");
+                const operatorSelect = document.getElementById("edit_operatorName");
+
+                const operationName = operationSelect.value;   // TEXT
+                const Operatorid = operatorSelect.value;    // ID
+
+                const operationText = operationSelect.options[operationSelect.selectedIndex]?.text;
+                const operatorText = operatorSelect.options[operatorSelect.selectedIndex]?.text;
+
+                if (!operationName || !Operatorid) {
+                    showPopup(
+                        "Warning",
+                        "Please select both Operation and Operator",
+                        "warning"
+                    );
+                    return;
+                }
+
+                const tbody = document.querySelector("#edit_operationTable tbody");
+
+                // 🔥 DUPLICATE CHECK (EXACT SAME LOGIC AS addToTable)
+                for (let row of tbody.rows) {
+                    if (
+                        row.dataset.operationName === operationName &&
+                        row.dataset.Operatorid === Operatorid
+                    ) {
+                        showPopup(
+                            "Warning",
+                            "This operation and operator already exist",
+                            "warning"
+                        );
+                        return;
+                    }
+                }
+
+                // ✅ ADD ROW
+                const row = tbody.insertRow();
+
+                row.insertCell(0).innerText = tbody.rows.length;
+                row.insertCell(1).innerText = operationText;
+                row.insertCell(2).innerText = operatorText;
+                
+                 // ✅ Individual Qty Input
+                const qtyCell = row.insertCell(3);
+                qtyCell.innerHTML = `
+                    <input type="number"
+                        class="form-control edit-individual-qty"
+                        id="individual-qty",
+                        min="0"
+                        placeholder="Enter Qty">
+                `;
+
+                row.insertCell(4).innerHTML = `
+        <button type="button" class="remove-row-btn" onclick="edit_removeEditRow(this)">
+            ❌
+        </button>
+    `;
+
+                // ✅ STORE TEXT + ID
+                row.dataset.operationName = operationName;
+                row.dataset.Operatorid = Operatorid;
+
+                // 🔄 Reset dropdowns
+                $('#edit_operationName').val('').trigger('change');
+                $('#edit_operatorName').val('').trigger('change');
+            }
+
+
+            function edit_removeEditRow(btn) {
+                const row = btn.closest("tr");
+                const tbody = row.parentNode;
+
+                row.remove();
+
+                // 🔢 Reorder Sl No
+                Array.from(tbody.rows).forEach((r, i) => {
+                    r.cells[0].innerText = i + 1;
+                });
+            }
+
+
+            function saveEditWorkOrder() {
+                console.log("✅ saveEditWorkOrder called");
+
+                // 1️⃣ ALWAYS read directly from Select2
+                const workOrderNo = $('#edit_workOrderNo').val();
+
+                if (!workOrderNo || workOrderNo.trim() === "") {
+                    showPopup(
+                        "Warning",
+                        "Please select Work Order No before updating",
+                        "warning"
+                    );
+                    return;
+                }
+
+                // 2️⃣ Check operations table
+                const operations = getEditOperationTableData();
+
+                if (operations.length === 0) {
+                    showPopup(
+                        "Warning",
+                        "Please add at least one Operation before updating",
+                        "warning"
+                    );
+                    return;
+                }
+
+                console.log("UPDATE API CALLED");
+                // 3️⃣ Save
+                fetch('/api/save_edit_operations/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        workOrderNo: workOrderNo, 
+                        editDate: new Date().toISOString().split('T')[0],
+                          // 🔥 USE DIRECT VALUE
+                        operations: operations
+                    })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            showPopup("Success", data.message, "success");
+                            document.querySelector("#edit_operationTable tbody").innerHTML = "";
+                            // 🔥 CLEAR EDIT FORM COMPLETELY
+                            clearEditForm();
+                        } else {
+                            showPopup("Error", data.message, "error");
+                        }
+                    })
+                    .catch(err => {
+                        showPopup("Error", "Update failed", "error");
+                    });
+            }
+
+            function clearEditForm() {
+
+                // 1️⃣ Reset Work Order Select2
+                $('#edit_workOrderNo').val('').trigger('change');
+
+                // 2️⃣ Clear readonly fields
+                $('#edit_date').val('');
+                $('#edit_partNo').val('');
+                $('#edit_line').val('');
+                $('#edit_batchQty').val('');
+
+                // 3️⃣ Reset operation/operator dropdowns
+                $('#edit_operationName').val('').trigger('change');
+                $('#edit_operatorName').val('').trigger('change');
+
+                // 4️⃣ Clear operation table
+                document.querySelector("#edit_operationTable tbody").innerHTML = "";
+
+                // 5️⃣ Optional: reset today date
+                setEditTodayDate();
+
+                console.log("✅ Edit form cleared");
+            }
+
+
+            document.getElementById('edit_dataForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                saveEditWorkOrder();
+            });
+
+
+
+
+            function getEditOperationTableData() {
+                const rows = document.querySelectorAll("#edit_operationTable tbody tr");
+                const data = [];
+
+                rows.forEach(row => {
+                    const qtyInput = row.querySelector(".edit-individual-qty");
+
+                    data.push({
+                        operationName: row.dataset.operationName,
+                        Operatorid: row.dataset.Operatorid,
+                        individualQty: qtyInput ? qtyInput.value.trim() : ""
+                    });
+                });
+
+                return data;
+            }
+
+
+
+
+
+
+
+
+            function validateRequiredFields({ workOrderNo, operation, operator }, mode = "add") {
+                const missing = [];
+
+                if (!workOrderNo) missing.push("Work Order No");
+                if (!operation) missing.push("Operation Name");
+                if (!operator) missing.push("Operator Name");
+
+                if (missing.length > 0) {
+                    showPopup(
+                        "Missing Required Fields",
+                        `Please select <b>${missing.join(", ")}</b> before ${mode === "update" ? "updating" : "adding"}.`,
+                        "warning"
+                    );
+                    return false;
+                }
+                return true;
+            }
+
+            $(document).on('click', '#editUpdateBtn', function (e) {
+                e.preventDefault();
+                console.log("🟢 Update clicked");
+                saveEditWorkOrder();
+            });
+
+
+
+            // excel report
+            function exportToExcel() {
+
+                const workOrderNo = document.getElementById("reportWorkOrderNo").value;
+
+                if (!workOrderNo) {
+                    alert("Please select a Work Order");
+                    return;
+                }
+
+                // Redirect to backend route
+                window.location.href = `/export-workorder-excel?workOrderNo=${encodeURIComponent(workOrderNo)}`;
+            }
+
+        </script>
 </body>
+
 </html>

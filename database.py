@@ -1,13 +1,15 @@
 import pyodbc
 
 def get_connection(
-    server="172.20.0.254,1433",
-    # server="U2-ESSL-SERVER\\SQLEXPRESS",
+    # server="172.20.0.254,1433",
+    # database="SEL2_Master",
+    # username="cltte",
+    # password="Cltte@#u2",
+
+    server="KAMALESH-MIS2\\DEVELOPINGSQL",
     database="sel2_master",
-    username="cltte",
-    # username="sa",
-    password="Cltte@#u2",
-    # password="essl",
+    username="DEV",
+    password="$@lzer%2026",
     driver="{ODBC Driver 17 for SQL Server}"
 ):
     try:
